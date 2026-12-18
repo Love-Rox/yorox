@@ -1,4 +1,4 @@
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 import { LoginRequired } from '../../components/login-required';
 import { getCurrentUser } from '../../server/current-user';
 

@@ -1,9 +1,7 @@
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../server/route-intent';
 import { Avatar } from '../../components/avatar';
 import { FollowButton } from '../../components/follow-button';
 import { ActorKindBadge, ActorKindMark } from '../../components/actor-kind';
@@ -18,7 +16,11 @@ const DATE_FMT = new Intl.DateTimeFormat('ja-JP', {
   timeZone: 'Asia/Tokyo',
 });
 
-export default async function UserProfilePage({ handle }: { handle: string }) {
+export default async function UserProfilePage({
+  params: { handle },
+}: {
+  params: { handle: string };
+}) {
   const db = await getDb();
   const actor = await db.query.actors.findFirst({
     where: and(

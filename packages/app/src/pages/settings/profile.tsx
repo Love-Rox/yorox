@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 import { eq } from 'drizzle-orm';
 import { Avatar } from '../../components/avatar';
 import { HelpTip } from '../../components/help-tip';

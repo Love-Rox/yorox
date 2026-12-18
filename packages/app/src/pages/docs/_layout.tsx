@@ -4,7 +4,7 @@
  * 本文の可読幅(70ch)は各ページ側で維持しつつ、空いていた横幅をナビに使う。
  */
 import type { ReactNode } from 'react';
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 import { DocsNav } from '../../components/docs-nav';
 import { isGuideEnabled } from '../../components/selfhost-guide';
 

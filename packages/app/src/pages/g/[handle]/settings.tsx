@@ -1,8 +1,6 @@
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../server/route-intent';
 import { asc, eq } from 'drizzle-orm';
 import { schema } from '../../../db/client';
 import { PERMISSION_LABELS, PERMISSIONS } from '../../../domain/permissions';
@@ -13,7 +11,11 @@ import { getDb, getGroupByHandle } from '../../../server/data';
 import { hasGroupPermission } from '../../../server/route-auth';
 import { SectionNavLayout, type SectionNavItem } from '../../../components/section-nav';
 
-export default async function GroupSettingsPage({ handle }: { handle: string }) {
+export default async function GroupSettingsPage({
+  params: { handle },
+}: {
+  params: { handle: string };
+}) {
   const db = await getDb();
   const user = await getCurrentUser();
   if (!user) return <LoginRequired />;

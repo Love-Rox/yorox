@@ -1,8 +1,6 @@
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../server/route-intent';
 import { Avatar } from '../../../components/avatar';
 import { FollowButton } from '../../../components/follow-button';
 import { ServiceIcon, serviceLinkLabel } from '../../../components/service-icon';
@@ -25,7 +23,11 @@ const DATE_FMT = new Intl.DateTimeFormat('ja-JP', {
   timeZone: 'Asia/Tokyo',
 });
 
-export default async function GroupPage({ handle }: { handle: string }) {
+export default async function GroupPage({
+  params: { handle },
+}: {
+  params: { handle: string };
+}) {
   const db = await getDb();
   const result = await getGroupByHandle(db, handle);
   if (!result) return notFound();

@@ -1,6 +1,6 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
+import { getRequest } from 'waku/router/server';
 import { and, eq, isNull } from 'drizzle-orm';
 import { renderSVG } from 'uqr';
 import { Avatar } from '../../../../../components/avatar';
@@ -22,11 +22,9 @@ const DATE_FMT = new Intl.DateTimeFormat('ja-JP', {
  * ブラウザの印刷から紙にも PDF にも出せる。
  */
 export default async function CheckinPosterPage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const user = await getCurrentUser();

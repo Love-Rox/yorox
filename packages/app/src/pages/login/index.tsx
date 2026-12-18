@@ -1,4 +1,4 @@
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 import { enabledProviders } from '../../auth/oauth';
 import { PasskeyLoginButton } from '../../components/passkey-buttons';
 

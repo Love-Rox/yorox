@@ -1,8 +1,6 @@
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
 import { LoginRequired } from '../../../../../components/login-required';
 import { HelpTip } from '../../../../../components/help-tip';
 import { SurveyBuilder } from '../../../../../components/survey-builder';
@@ -28,11 +26,9 @@ function toLocalInput(d: Date | null): string {
 }
 
 export default async function EditEventPage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const user = await getCurrentUser();

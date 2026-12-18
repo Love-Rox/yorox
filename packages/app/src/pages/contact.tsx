@@ -1,7 +1,5 @@
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../server/route-intent';
 
 /** お問い合わせフォーム(CONTACT_EMAIL が設定されているときだけ表示) */
 export default async function ContactPage() {
