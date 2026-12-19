@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
+import { notFound } from '../../../server/route-intent';
 import {
   GUIDE_STEPS,
   isGuideEnabled,

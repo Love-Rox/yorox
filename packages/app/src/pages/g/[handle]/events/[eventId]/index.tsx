@@ -1,10 +1,8 @@
 import { isViewable } from '../../../../../domain/visibility';
 import { Link } from 'waku';
 import { eq } from 'drizzle-orm';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
 import { ActorName } from '../../../../../components/actor-name';
 import { Avatar } from '../../../../../components/avatar';
 import { ActorKindMark } from '../../../../../components/actor-kind';
@@ -95,11 +93,9 @@ function plainDescription(md: string | null, max = 120): string {
 }
 
 export default async function EventPage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const detail = await getEventDetail(db, eventId);

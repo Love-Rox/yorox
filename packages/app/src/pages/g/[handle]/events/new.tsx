@@ -1,4 +1,5 @@
-import { unstable_getRequest as getRequest, unstable_notFound as notFound, unstable_redirect as redirect } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../../server/route-intent';
 import { LoginRequired } from '../../../../components/login-required';
 import { HelpTip } from '../../../../components/help-tip';
 import { SurveyBuilder } from '../../../../components/survey-builder';
@@ -7,7 +8,11 @@ import { getDb, getGroupByHandle } from '../../../../server/data';
 import { hasGroupPermission } from '../../../../server/route-auth';
 import { getUploadConfig } from '../../../../storage/driver';
 
-export default async function NewEventPage({ handle }: { handle: string }) {
+export default async function NewEventPage({
+  params: { handle },
+}: {
+  params: { handle: string };
+}) {
   const db = await getDb();
   const user = await getCurrentUser();
   if (!user) return <LoginRequired />;

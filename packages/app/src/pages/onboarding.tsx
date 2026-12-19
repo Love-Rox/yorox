@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_input: 'ハンドルは英小文字・数字・ハイフン(1〜40文字)、表示名は必須です。',

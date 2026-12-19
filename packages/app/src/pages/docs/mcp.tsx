@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_getRequest as getRequest } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 
 /** MCP(Model Context Protocol)連携ガイド */
 export default async function McpGuidePage() {

@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
 import { ActorName } from '../../../../../components/actor-name';
 import { Avatar } from '../../../../../components/avatar';
 import { getCurrentUser } from '../../../../../server/current-user';
@@ -18,11 +18,9 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 export default async function ParticipantsPage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const detail = await getEventDetail(db, eventId);

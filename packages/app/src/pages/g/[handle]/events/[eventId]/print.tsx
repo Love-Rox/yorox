@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
 import { ActorName } from '../../../../../components/actor-name';
 import { LoginRequired } from '../../../../../components/login-required';
 import { PrintButton } from '../../../../../components/print-button';
@@ -29,11 +29,9 @@ const DATE_FMT = new Intl.DateTimeFormat('ja-JP', {
 
 /** 受付用の印刷ページ(主催向け)。チェック欄付きの参加者名簿 */
 export default async function PrintPage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const user = await getCurrentUser();

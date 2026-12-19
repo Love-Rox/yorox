@@ -3,7 +3,7 @@
  * cookie → auth_sessions → actors を解決する。
  */
 import { eq } from 'drizzle-orm';
-import { unstable_getHeaders as getHeaders } from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
 import { getSessionUserActorId, SESSION_COOKIE } from '../auth/session';
 import { schema } from '../db/client';
 import { getDb } from './data';
@@ -16,7 +16,7 @@ export interface CurrentUser {
 }
 
 function readSessionToken(): string | undefined {
-  const cookieHeader = getHeaders()['cookie'];
+  const cookieHeader = getRequest().headers.get('cookie');
   if (!cookieHeader) return undefined;
   for (const part of cookieHeader.split(';')) {
     const [name, ...rest] = part.trim().split('=');

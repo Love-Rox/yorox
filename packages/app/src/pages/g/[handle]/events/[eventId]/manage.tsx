@@ -1,8 +1,6 @@
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../../../server/route-intent';
 import { LoginRequired } from '../../../../../components/login-required';
 import { ManageParticipants } from '../../../../../components/manage-participants';
 import { getCurrentUser } from '../../../../../server/current-user';
@@ -107,11 +105,9 @@ function SessionFormFields({
 }
 
 export default async function ManagePage({
-  handle,
-  eventId,
+  params: { handle, eventId },
 }: {
-  handle: string;
-  eventId: string;
+  params: { handle: string; eventId: string };
 }) {
   const db = await getDb();
   const user = await getCurrentUser();

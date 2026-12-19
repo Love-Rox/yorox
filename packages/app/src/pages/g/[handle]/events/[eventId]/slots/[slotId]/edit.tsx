@@ -1,9 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { Link } from 'waku';
-import {
-  unstable_getRequest as getRequest,
-  unstable_notFound as notFound,
-} from 'waku/router/server';
+import { getRequest } from 'waku/router/server';
+import { notFound } from '../../../../../../../server/route-intent';
 import { LoginRequired } from '../../../../../../../components/login-required';
 import { SlotFormFields } from '../../../../../../../components/slot-form-fields';
 import { schema } from '../../../../../../../db/client';
@@ -12,13 +10,9 @@ import { getDb, getEventDetail } from '../../../../../../../server/data';
 import { hasGroupPermission } from '../../../../../../../server/route-auth';
 
 export default async function EditSlotPage({
-  handle,
-  eventId,
-  slotId,
+  params: { handle, eventId, slotId },
 }: {
-  handle: string;
-  eventId: string;
-  slotId: string;
+  params: { handle: string; eventId: string; slotId: string };
 }) {
   const db = await getDb();
   const user = await getCurrentUser();

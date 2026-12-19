@@ -1,10 +1,14 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
+import { notFound } from '../../../../server/route-intent';
 import { getDb, getGroupByHandle } from '../../../../server/data';
 import { TOKUSHOHO_FIELDS } from '../../../../domain/tokushoho';
 
 /** グループ(事業者)ごとの特定商取引法に基づく表記(公開) */
-export default async function GroupTokushohoPage({ handle }: { handle: string }) {
+export default async function GroupTokushohoPage({
+  params: { handle },
+}: {
+  params: { handle: string };
+}) {
   const db = await getDb();
   const result = await getGroupByHandle(db, handle);
   if (!result) return notFound();

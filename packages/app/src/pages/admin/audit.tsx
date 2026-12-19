@@ -1,5 +1,5 @@
 import { Link } from 'waku';
-import { unstable_notFound as notFound } from 'waku/router/server';
+import { notFound } from '../../server/route-intent';
 import { LoginRequired } from '../../components/login-required';
 import { auditLabel, isSiteAdmin, listAllAudit } from '../../domain/audit';
 import { getCurrentUser } from '../../server/current-user';

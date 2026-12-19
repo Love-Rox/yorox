@@ -11,7 +11,11 @@ import { getDb } from '../../server/data';
  * 会場に掲示された QR(/checkin/{token})を参加者が自分のスマホで読み、
  * ログイン済みならその場で出席が記録される。自分の出席のみ・冪等。
  */
-export default async function CheckinPage({ token }: { token: string }) {
+export default async function CheckinPage({
+  params: { token },
+}: {
+  params: { token: string };
+}) {
   const user = await getCurrentUser();
   if (!user) return <LoginRequired />;
 
